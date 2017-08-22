@@ -14,6 +14,8 @@ Pipeline was tested on Linux and MacOS systems, not Windows.
 
 Optional:
 
+MPI library for distributed computing on multiple computer nodes
+
 Prodigal v3.0 for prokaryotic gene calling
 
 RNAmmer for predicting RNAs
@@ -31,8 +33,24 @@ Provide the configuration file. An easier way to do this is to copy the sample c
 
 Run the main script in the src directory.
 
-> python UniFam.py -c configFile -i inputfile
+``python UniFam.py -c configFile -i inputfile``
 
 configFile is as described in step 2; inputfile should be in fasta format, either of genome sequence (DNA), or proteins in a genome; outputfile is the output annotation file for the provided genome (proteins)
 
 ### Run unifam on super computers
+
+use aprun or mpirun
+
+``aprun -n12800 -d1 -N16 -m 2G command``
+
+command:
+
+``unifam_mm -ih hmm_model_folder -ip protein_folder -fh hmm_model_summary_file -fp protein_list_summary_file -od mm_output_dir``
+
+``unifam_mma -hd mm_output_dir -fd protein_folder -data Annotation_database -dtype all/prok -od mma_output_dir``
+
+Concatinate result:
+
+``cat mma_output_dir/*.annot > allresult.annot``
+
+``cat mma_output_dir/*_annot.faa > allannotated.faa``
